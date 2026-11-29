@@ -98,7 +98,7 @@ h1{margin:0 0 8px;font:700 clamp(26px,3.4vw,38px)/1.05 var(--fd);letter-spacing:
 .pl{padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:#8f94a080;text-underline-offset:3px}.pl:hover{text-decoration-color:var(--tx)}
 .ph{display:flex;align-items:center;gap:14px}.ph .av{width:64px;height:64px}.ph .dt{margin:0 0 2px}
 .btn{display:block;margin-top:16px;padding:11px;border-radius:11px;background:var(--tx);color:#0b0c0f;font-weight:600;text-align:center;text-decoration:none}.btn:hover{filter:brightness(.9)}
-.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:16px;background:#030406b3;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.modal.show{display:grid}
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:16px;background:#030406eb}.modal.show{display:grid}
 .box{position:relative;width:100%;max-width:560px;max-height:90vh;overflow:auto;padding:24px;border:1px solid var(--ln2);border-radius:20px;background:#101218f5;box-shadow:0 30px 80px #000c;animation:in .25s ease}
 .box h2{margin:0 0 4px;font:700 20px var(--fd);letter-spacing:-.03em}.box ol{padding-left:22px;margin:16px 0 0}.box li{margin-bottom:12px}
 .x{position:absolute;right:14px;top:14px;width:32px;height:32px;border:1px solid var(--ln2);border-radius:9px;background:#ffffff0f;font-size:20px;line-height:1;cursor:pointer}
@@ -186,6 +186,7 @@ body.sheet{overflow:hidden}body.sheet .det{transform:none;visibility:visible;tra
 .hgd i{flex:none;margin-left:auto;font-style:normal;font-weight:600;color:var(--dc)}
 .hardc small,.hardc .hl span,.hardc .hl em{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hardc .hl em{margin-top:1px;font-style:normal;font-size:12px;color:var(--mut)}
+.box.wide{box-shadow:none}
 </style>
 <script>
 /* ФОНЫ: список файлов меняй тут */
@@ -232,7 +233,8 @@ DINAMIKA | 2 | Hard | 0:06 | bibis | bibis | sl1KzlnIRWA | yes | yusttyy 100%, s
  Формат:  Ник | Название уровня | Сложность (через ; можно редкость из папки faces: Easy Demon; Epic)
  Игрока без строки здесь просто не показывается карточка. Строки с # игнорируются. */
 const HARDEST=`
-yusttyy |  Nine Circles | Hard Demon
+yusttyy | Crazy II | Insane Demon
+s1lent | ISpyWithMyLittleEye | Easy Demon
 bibis | The Nightmare | Easy Demon
 `;
 /* ===== ОЧКИ (одинаково для демон и челлендж листа) =====
@@ -356,7 +358,7 @@ function playerDetail(p){
 const web=()=>/^https?:/.test(location.protocol);
 const hashSet=()=>{try{history.replaceState(null,"","#"+tab+"/"+encodeURIComponent(sel[tab]))}catch(e){}};
 const embed=(i,auto)=>`<iframe src="https://www.youtube.com/embed/${i}?rel=0&playsinline=1${auto?"&autoplay=1":""}${web()?"&origin="+encodeURIComponent(location.origin):""}" title="Видео" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen${auto?"":" loading=lazy"}></iframe>`;
-function theater(l){const i=vidId(l);if(!i)return;
+function theater(l){const i=vidId(l);if(!i)return;document.querySelectorAll("#di iframe").forEach(f=>f.remove());
  const b=$("#box");b.className="box wide";
  b.innerHTML=`<button class="x" id="cl" type="button" aria-label="Закрыть">×</button><div class="vid">${embed(i,1)}</div><div class="tb"><div class="tt"><b>${esc(l.name)}</b><small>#${rk(l)} · ${esc(l.creator||"—")}${l.diff?" · "+esc(l.diff):""}${l.verified?" · "+l.pts+" очков":""}</small></div><div class="tn"><button type="button" class="btn2" data-n="-1" aria-label="Предыдущее видео">←</button><button type="button" class="btn2" data-n="1" aria-label="Следующее видео">→</button></div></div>`;
  $("#md").classList.add("show");$("#cl").onclick=shut}
@@ -386,7 +388,7 @@ function render(){
 const pl=(n,f)=>{const a=n%100,b=n%10;return f[a>10&&a<20?2:b===1?0:b>1&&b<5?1:2]};
 $("#sum").innerHTML=[[lv("demon"),["демон","демона","демонов"]],[lv("challenge"),["челлендж","челленджа","челленджей"]],[PN.size,["игрок","игрока","игроков"]],[recs,["рекорд","рекорда","рекордов"]]].map(([n,f])=>`<span class="st"><b>${n}</b>${pl(n,f)}</span>`).join("")}
 const openSheet=()=>{if(innerWidth<=1000)document.body.classList.add("sheet")};
-const shut=()=>{document.body.classList.remove("sheet");$("#md").classList.remove("show");$("#box").innerHTML="";$("#box").className="box"};
+const shut=()=>{const w=$("#box").classList.contains("wide");document.body.classList.remove("sheet");$("#md").classList.remove("show");$("#box").innerHTML="";$("#box").className="box";if(w){render.k=null;render()}};
 const goTo=(t,k)=>{tab=t;sel[t]=k;$("#q").value="";render();openSheet();const o=document.querySelector(".row.on");if(o)o.scrollIntoView({block:"nearest"})};
 $("#nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;$("#q").value="";render()};
 $("#q").oninput=render;
